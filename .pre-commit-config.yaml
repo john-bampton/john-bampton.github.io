@@ -22,7 +22,7 @@ repos:
         additional_dependencies: ['prettier@3.8.3']
 
   - repo: https://github.com/pycqa/isort
-    rev: 8.0.1
+    rev: a333737ed43df02b18e6c95477ea1b285b3de15a
     hooks:
       - id: isort
         name: isort (python imports)
@@ -31,12 +31,12 @@ repos:
         files: \.py$
 
   - repo: https://github.com/psf/black-pre-commit-mirror
-    rev: 26.3.1
+    rev: fa505ab9c3e0fedafe1709fd7ac2b5f8996c670d
     hooks:
       - id: black
 
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.15.11
+    rev: d1b833175a5d08a925900115526febd8fe71c98e
     hooks:
       # Run the linter.
       - id: ruff-check
@@ -45,12 +45,12 @@ repos:
       - id: ruff-format
 
   - repo: https://github.com/pypa/pip-audit
-    rev: v2.10.0
+    rev: dec21659d132d424d7ee5e21cfd80021097a7251
     hooks:
       - id: pip-audit
 
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v6.0.0
+    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c
     hooks:
       - id: check-ast
       - id: check-builtin-literals
@@ -71,7 +71,7 @@ repos:
       - id: trailing-whitespace
 
   - repo: https://github.com/pre-commit/pygrep-hooks
-    rev: v1.10.0
+    rev: 3a6eb0fadf60b3cccfd80bad9dbb6fae7e47b316
     hooks:
       - id: python-check-mock-methods
         name: run check for not-real mock methods
@@ -90,7 +90,7 @@ repos:
         description: Forbid files which have a UTF-8 Unicode replacement character
 
   - repo: https://github.com/igorshubovych/markdownlint-cli
-    rev: v0.48.0
+    rev: e72a3ca1632f0b11a07d171449fe447a7ff6795e
     hooks:
       - id: markdownlint
         name: run markdownlint
@@ -100,7 +100,7 @@ repos:
         files: \.md$
 
   - repo: https://github.com/adrienverge/yamllint
-    rev: v1.38.0
+    rev: cba56bcde1fdd01c1deb3f945e69764c291a6530
     hooks:
       - id: yamllint
         name: run yamllint
