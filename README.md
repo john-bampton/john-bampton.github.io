@@ -26,13 +26,12 @@ Explore and showcase the top GitHub user avatars in a modern, interactive grid. 
 ## 🌐 Live Previews
 
 - [View the site](https://john-bampton.github.io/)
-- [View Johns personal site](https://john-bampton.readthedocs.io/)
 
 ---
 
 ## ⚡ Site Quickstart
 
-1. **Clone the repo:**
+1. **Clone the repository:**
 
    ```bash
    git clone https://github.com/john-bampton/john-bampton.github.io.git
@@ -57,20 +56,10 @@ Explore and showcase the top GitHub user avatars in a modern, interactive grid. 
    </sup>
 
 4. **Open the grid:**
+
    ```bash
    docs/index.html
    ```
-
-## 📃 Build Johns Personal Site
-
-```
-cd doc
-make html
-```
-
-Files will be in the `build` folder.
-
----
 
 ## ⚙️ Configuration
 
@@ -103,9 +92,11 @@ Files will be in the `build` folder.
 - RSS feed follows RSS 2.0 format and is loaded in your HTML via:
   `<link rel="alternate" type="application/rss+xml" title="John Bampton RSS Feed" href="/feed.xml">`
 - Sitemap follows the standard XML sitemap protocol for search engines and is referenced in `robots.txt`:
-  ```
+
+  ```text
   Sitemap: https://john-bampton.github.io/sitemap.xml
   ```
+
 - Subscribe for new updates and enjoy better SEO!
 
 ---
@@ -116,13 +107,15 @@ We welcome PRs, issues, and suggestions! Add a ⭐, fork, or help improve the gr
 
 **Code Quality Reminder:**
 
-- Always run `pre-commit run --all-files` before pushing or opening a pull request. This ensures your code is auto-formatted and passes all checks.
+- Always run `pre-commit run --all-files` before pushing or opening a pull request. This ensures your code is autoformatted and passes all checks.
 - If you don't have pre-commit installed, run:
+
   ```bash
   pip install pre-commit
   pre-commit install
   ```
-  This sets up the hooks for your local repo.
+
+  This sets up the hooks for your local repository.
 
 ---
 

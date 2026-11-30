@@ -1,3 +1,4 @@
+---
 name: Lint Code
 on:
   push:
@@ -16,17 +17,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Run Super-Linter
-        uses: super-linter/super-linter@v8
+        uses: super-linter/super-linter@2da136927bd4a73596db63044b504547c62cb854 # v9.0.0
         env:
           DEFAULT_BRANCH: main
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PYTHON_PYLINT_CONFIG_FILE: .pylintrc
-          VALIDATE_ALL_CODEBASE: false
-          DISABLE_ERRORS: false
-          VALIDATE_GITHUB_ACTIONS: true
-          VALIDATE_JSON: true
+          VALIDATE_ALL_CODEBASE: true

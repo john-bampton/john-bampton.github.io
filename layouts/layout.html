@@ -368,6 +368,7 @@
               Showing <strong id="visibleCount">0</strong> of
               <strong id="totalCount">0</strong> developers
             </div>
+            <div id="activeFiltersSummary" class="active-filters-summary"></div>
             <div id="noResults" style="display: none">
               <strong>No developers found</strong> matching your filters.
             </div>
@@ -437,6 +438,30 @@
             </div>
           </div>
         </section>
+
+        <div
+          class="results-info-desktop loading-state"
+          id="loadingStateDesktop"
+          style="display: none"
+        >
+          <div class="loading-spinner"></div>
+          <p>Loading developers...</p>
+          <p class="error-message" style="display: none"></p>
+        </div>
+
+        <div class="results-info-desktop" id="resultsInfoDesktop">
+          <div id="resultsFoundDesktop">
+            Showing <strong id="visibleCountDesktop">0</strong> of
+            <strong id="totalCountDesktop">0</strong> developers
+          </div>
+          <div
+            id="activeFiltersSummaryDesktop"
+            class="active-filters-summary active-filters-summary-desktop"
+          ></div>
+          <div id="noResultsDesktop" style="display: none">
+            <strong>No developers found</strong> matching your filters.
+          </div>
+        </div>
 
         <div class="grid" id="grid"></div>
       </main>
