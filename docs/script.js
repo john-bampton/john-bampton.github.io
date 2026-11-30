@@ -177,7 +177,7 @@ async function loadFeaturedUser() {
     if (data?.user?.login) {
       renderFeaturedUser(data.user);
     }
-  } catch (err) {
+  } catch {
     // Silently fail - featured user is optional
   }
 }
@@ -322,24 +322,6 @@ function formatDateDisplay(val) {
   if (Number.isNaN(dt.getTime())) return 'N/A';
   return dt.toISOString().split('T')[0];
 }
-/**
- * Extract location emoji and text from card
- * @param {HTMLElement} card - The card element
- * @returns {string} Location text in lowercase
- */
-function extractLocation() {
-  return '';
-}
-
-/**
- * Extract sponsors and sponsoring counts from stats
- * @param {HTMLElement} card - The card element
- * @returns {Object} Object with sponsors and sponsoring counts
- */
-function extractStats() {
-  return {sponsors: 0, sponsoring: 0};
-}
-
 // ============================================================================
 // EVENT LISTENER SETUP
 // ============================================================================
@@ -427,6 +409,7 @@ function applyFilters() {
 }
 
 // Export JSON
+// eslint-disable-next-line no-unused-vars -- used by layout.html
 function exportFilteredJSON() {
   if (!filteredUsers.length) {
     alert('No users to export');
@@ -452,6 +435,7 @@ function exportFilteredJSON() {
 }
 
 // Export CSV
+// eslint-disable-next-line no-unused-vars -- used by layout.html
 function exportFilteredCSV() {
   if (!filteredUsers.length) {
     alert('No users to export');
@@ -1008,7 +992,6 @@ function updateCounts(sortedUsers) {
  */
 function updateResultsMessage(sortedUsers) {
   const visibleCount = sortedUsers.length;
-  const totalCount = allUsers.length;
 
   const resultsFound = document.getElementById('resultsFound');
   const noResults = document.getElementById('noResults');
@@ -1074,7 +1057,8 @@ function getControlDisplayValue(element) {
   if (!element) return '';
   if (element.tagName === 'SELECT') {
     return (
-      element.options[element.selectedIndex]?.textContent.trim() || element.value
+      element.options[element.selectedIndex]?.textContent.trim() ||
+      element.value
     );
   }
   return element.value.trim();
@@ -1163,9 +1147,9 @@ function showLoadingState() {
   const resultsInfo = document.getElementById('resultsInfo');
   const resultsInfoDesktop = document.getElementById('resultsInfoDesktop');
 
-  [loadingState, loadingStateDesktop].forEach(
-    (el) => el && (el.style.display = 'flex'),
-  );
+  for (const el of [loadingState, loadingStateDesktop]) {
+    if (el) el.style.display = 'flex';
+  }
   if (resultsInfo) resultsInfo.style.display = 'none';
   if (resultsInfoDesktop) resultsInfoDesktop.style.display = 'none';
 }
