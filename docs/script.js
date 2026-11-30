@@ -83,7 +83,7 @@ function pickRandomUser(event) {
   }
 
   const filtersAside = document.getElementById('filtersAside');
-  if (filtersAside && filtersAside.classList.contains('open')) {
+  if (filtersAside?.classList.contains('open')) {
     toggleFiltersPanel();
   }
 
@@ -91,7 +91,7 @@ function pickRandomUser(event) {
   const randomUser = usersToPickFrom[randomIndex];
 
   // Find the card element for the random user
-  if (!randomUser.card || !randomUser.card.isConnected) {
+  if (!randomUser.card?.isConnected) {
     // Attempt to find the card in the DOM by data-login as a fallback
     const fallbackCard = document.querySelector(
       `[data-login="${randomUser.login}"]`,
@@ -483,16 +483,22 @@ function exportFilteredCSV() {
 function getActiveFilters() {
   return {
     searchTerm: document.getElementById('searchInput').value.toLowerCase(),
-    minFollowers: parseInt(document.getElementById('followersFilter').value),
-    maxFollowers: parseInt(document.getElementById('maxFollowersFilter').value),
-    minRepos: parseInt(document.getElementById('minReposFilter').value),
-    maxRepos: parseInt(document.getElementById('maxReposFilter').value),
-    minForks: parseInt(document.getElementById('minForksFilter').value),
-    maxForks: parseInt(document.getElementById('maxForksFilter').value),
+    minFollowers: parseInt(
+      document.getElementById('followersFilter').value,
+      10,
+    ),
+    maxFollowers: parseInt(
+      document.getElementById('maxFollowersFilter').value,
+      10,
+    ),
+    minRepos: parseInt(document.getElementById('minReposFilter').value, 10),
+    maxRepos: parseInt(document.getElementById('maxReposFilter').value, 10),
+    minForks: parseInt(document.getElementById('minForksFilter').value, 10),
+    maxForks: parseInt(document.getElementById('maxForksFilter').value, 10),
     sponsorsFilter: document.getElementById('sponsorsFilter').value,
     sponsoringFilter: document.getElementById('sponsoringFilter').value,
     avatarAgeFilter: document.getElementById('avatarAgeFilter').value,
-    minStars: parseInt(document.getElementById('minStarsFilter').value),
+    minStars: parseInt(document.getElementById('minStarsFilter').value, 10),
     languageFilter: document
       .getElementById('languageFilter')
       .value.toLowerCase()
@@ -627,7 +633,7 @@ function matchesPublicSponsors(user, sponsorsFilter) {
   if (sponsorsFilter === 'any') return true;
   if (sponsorsFilter === 'has-sponsors') return user.sponsors > 0;
   if (sponsorsFilter.startsWith('min-')) {
-    const minPublicSponsors = parseInt(sponsorsFilter.split('-')[1]);
+    const minPublicSponsors = parseInt(sponsorsFilter.split('-')[1], 10);
     return user.sponsors >= minPublicSponsors;
   }
   return true;
@@ -643,7 +649,7 @@ function matchesSponsoring(user, sponsoringFilter) {
   if (sponsoringFilter === 'any') return true;
   if (sponsoringFilter === 'is-sponsoring') return user.sponsoring > 0;
   if (sponsoringFilter.startsWith('min-')) {
-    const minSponsoring = parseInt(sponsoringFilter.split('-')[1]);
+    const minSponsoring = parseInt(sponsoringFilter.split('-')[1], 10);
     return user.sponsoring >= minSponsoring;
   }
   return true;

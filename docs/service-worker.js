@@ -59,7 +59,7 @@ function updateCache(cache, request, response) {
   return respWithDate;
 }
 
-function handleExpiringFile(event, filename, maxAgeMs) {
+function handleExpiringFile(event, maxAgeMs) {
   event.respondWith(
     getCache().then((cache) =>
       cache.match(event.request).then((cached) => {
@@ -96,8 +96,7 @@ self.addEventListener('fetch', (event) => {
   const url = event.request.url;
   if (!url.startsWith(self.location.origin)) return null;
   for (const [filename, maxAgeMs] of Object.entries(CACHE_EXPIRATION)) {
-    if (url.endsWith(filename))
-      return handleExpiringFile(event, filename, maxAgeMs);
+    if (url.endsWith(filename)) return handleExpiringFile(event, maxAgeMs);
   }
   return handleDefaultFetch(event);
 });
