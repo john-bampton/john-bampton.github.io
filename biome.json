@@ -1,4 +1,7 @@
 {
+  "files": {
+    "includes": ["**", "!docs/bootstrap", "!docs/*.json"]
+  },
   "formatter": {
     "indentStyle": "space",
     "indentWidth": 2
