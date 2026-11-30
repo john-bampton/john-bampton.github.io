@@ -2,7 +2,7 @@
 default_stages: [pre-commit, pre-push]
 default_language_version:
   python: python3
-  node: 24.15.0
+  node: 24.22.3
 
 repos:
   - repo: meta
