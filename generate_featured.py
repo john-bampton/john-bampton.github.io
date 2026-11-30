@@ -7,7 +7,7 @@ import sys
 
 # Import from fetch module
 sys.path.insert(0, os.path.dirname(__file__))
-from fetch import (
+from fetch import (  # noqa: E402 pylint: disable=wrong-import-position
     calculate_engagement_score,
     safe_path,
     save_featured_user,
