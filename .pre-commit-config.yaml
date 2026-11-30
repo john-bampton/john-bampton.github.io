@@ -44,6 +44,15 @@ repos:
       # Run the formatter.
       - id: ruff-format
 
+  - repo: https://github.com/PyCQA/bandit
+    rev: 1.9.2
+    hooks:
+      - id: bandit
+        name: run bandit
+        description: check Python code for security issues
+        args: ['-c=pyproject.toml', '-r']
+        additional_dependencies: ['bandit[toml]']
+
   - repo: https://github.com/pypa/pip-audit
     rev: dec21659d132d424d7ee5e21cfd80021097a7251
     hooks:
