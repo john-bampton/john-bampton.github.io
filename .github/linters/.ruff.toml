@@ -1,0 +1,2 @@
+# Super-Linter uses the same Ruff settings as pre-commit.
+extend = "../../pyproject.toml"
