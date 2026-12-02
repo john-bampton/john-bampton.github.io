@@ -983,6 +983,11 @@ footer {
   .results-info {
     display: none;
   }
+
+  /* No result count at the top on desktop. !important beats the inline style. */
+  #resultsFoundDesktop {
+    display: none !important;
+  }
 }
 
 /* ============================================================================ */
