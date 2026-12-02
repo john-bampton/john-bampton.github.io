@@ -40,7 +40,11 @@ def generate_sitemap_xml(urls: list, output_path: str) -> None:
     urlset = "\n".join(
         f"    <url>\n        <loc>{url}</loc>\n    </url>" for url in urls
     )
-    sitemap = f"""<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n{urlset}\n</urlset>\n"""
+    sitemap = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f"{urlset}\n</urlset>\n"
+    )
     minified = minify_xml(sitemap)
     safe_output_path = safe_path(output_path)
     with open(safe_output_path, "w", encoding="utf-8") as f:
@@ -196,7 +200,7 @@ def generate_rss_feed(
         item_title = item.get("title", title)
         item_link = item.get("link", link)
         item_description = item.get("description", description)
-        item_pubDate = item.get("pubDate") or datetime.datetime.utcnow().strftime(
+        item_pub_date = item.get("pubDate") or datetime.datetime.utcnow().strftime(
             "%a, %d %b %Y %H:%M:%S GMT"
         )
         item_guid = item.get("guid", item_link)
@@ -205,7 +209,7 @@ def generate_rss_feed(
                 <title>{item_title}</title>
                 <link>{item_link}</link>
                 <description>{item_description}</description>
-                <pubDate>{item_pubDate}</pubDate>
+                <pubDate>{item_pub_date}</pubDate>
                 <guid>{item_guid}</guid>
             </item>
         """

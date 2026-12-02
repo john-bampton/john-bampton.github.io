@@ -88,6 +88,7 @@
     </a>
 
     <button
+      type="button"
       id="filterToggleBtn"
       class="filter-toggle-btn"
       onclick="toggleFiltersPanel()"
@@ -103,6 +104,7 @@
 
       <aside id="filtersAside" class="filters-aside">
         <button
+          type="button"
           id="filterCloseBtn"
           class="filter-close-btn"
           onclick="toggleFiltersPanel()"
@@ -113,7 +115,7 @@
 
         <div class="filters-content">
           <h2>🔍 Find Your Favorite Developer</h2>
-          <button id="randomUserBtn" class="btn-random">
+          <button type="button" id="randomUserBtn" class="btn-random">
             🎲 I'm Feeling Lucky
           </button>
 
@@ -338,17 +340,31 @@
           </div>
 
           <div class="filters-buttons">
-            <button class="btn-apply" onclick="toggleFiltersPanel()">
+            <button
+              type="button"
+              class="btn-apply"
+              onclick="toggleFiltersPanel()"
+            >
               Apply Filters
             </button>
-            <button class="btn-reset" onclick="resetFilters()">Reset</button>
+            <button type="button" class="btn-reset" onclick="resetFilters()">
+              Reset
+            </button>
           </div>
 
           <div class="filters-buttons export-buttons">
-            <button class="btn-apply" onclick="exportFilteredJSON()">
+            <button
+              type="button"
+              class="btn-apply"
+              onclick="exportFilteredJSON()"
+            >
               Export JSON
             </button>
-            <button class="btn-apply" onclick="exportFilteredCSV()">
+            <button
+              type="button"
+              class="btn-apply"
+              onclick="exportFilteredCSV()"
+            >
               Export CSV
             </button>
           </div>
@@ -386,7 +402,7 @@
           <div class="featured-badge">⭐ Featured Developer of the Month</div>
           <div class="featured-content">
             <a
-              href=""
+              href="https://github.com/"
               id="featuredUserLink"
               target="_blank"
               rel="noopener"
@@ -394,15 +410,16 @@
             >
               <img
                 id="featuredUserAvatar"
-                src=""
                 alt="Featured developer avatar"
                 class="featured-avatar"
               />
             </a>
             <div class="featured-info">
+              <!-- biome-ignore lint/a11y/useHeadingContent: script.js adds the text -->
               <h2 id="featuredUserName" class="featured-name"></h2>
+              <!-- biome-ignore lint/a11y/useAnchorContent: script.js adds the text -->
               <a
-                href=""
+                href="https://github.com/"
                 id="featuredUserLoginLink"
                 target="_blank"
                 rel="noopener"

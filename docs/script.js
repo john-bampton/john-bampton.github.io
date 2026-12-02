@@ -83,7 +83,7 @@ function pickRandomUser(event) {
   }
 
   const filtersAside = document.getElementById('filtersAside');
-  if (filtersAside && filtersAside.classList.contains('open')) {
+  if (filtersAside?.classList.contains('open')) {
     toggleFiltersPanel();
   }
 
@@ -91,7 +91,7 @@ function pickRandomUser(event) {
   const randomUser = usersToPickFrom[randomIndex];
 
   // Find the card element for the random user
-  if (!randomUser.card || !randomUser.card.isConnected) {
+  if (!randomUser.card?.isConnected) {
     // Attempt to find the card in the DOM by data-login as a fallback
     const fallbackCard = document.querySelector(
       `[data-login="${randomUser.login}"]`,
@@ -177,7 +177,7 @@ async function loadFeaturedUser() {
     if (data?.user?.login) {
       renderFeaturedUser(data.user);
     }
-  } catch (err) {
+  } catch {
     // Silently fail - featured user is optional
   }
 }
@@ -322,24 +322,6 @@ function formatDateDisplay(val) {
   if (Number.isNaN(dt.getTime())) return 'N/A';
   return dt.toISOString().split('T')[0];
 }
-/**
- * Extract location emoji and text from card
- * @param {HTMLElement} card - The card element
- * @returns {string} Location text in lowercase
- */
-function extractLocation() {
-  return '';
-}
-
-/**
- * Extract sponsors and sponsoring counts from stats
- * @param {HTMLElement} card - The card element
- * @returns {Object} Object with sponsors and sponsoring counts
- */
-function extractStats() {
-  return {sponsors: 0, sponsoring: 0};
-}
-
 // ============================================================================
 // EVENT LISTENER SETUP
 // ============================================================================
@@ -427,6 +409,7 @@ function applyFilters() {
 }
 
 // Export JSON
+// eslint-disable-next-line no-unused-vars -- used by layout.html
 function exportFilteredJSON() {
   if (!filteredUsers.length) {
     alert('No users to export');
@@ -452,6 +435,7 @@ function exportFilteredJSON() {
 }
 
 // Export CSV
+// eslint-disable-next-line no-unused-vars -- used by layout.html
 function exportFilteredCSV() {
   if (!filteredUsers.length) {
     alert('No users to export');
@@ -499,16 +483,22 @@ function exportFilteredCSV() {
 function getActiveFilters() {
   return {
     searchTerm: document.getElementById('searchInput').value.toLowerCase(),
-    minFollowers: parseInt(document.getElementById('followersFilter').value),
-    maxFollowers: parseInt(document.getElementById('maxFollowersFilter').value),
-    minRepos: parseInt(document.getElementById('minReposFilter').value),
-    maxRepos: parseInt(document.getElementById('maxReposFilter').value),
-    minForks: parseInt(document.getElementById('minForksFilter').value),
-    maxForks: parseInt(document.getElementById('maxForksFilter').value),
+    minFollowers: parseInt(
+      document.getElementById('followersFilter').value,
+      10,
+    ),
+    maxFollowers: parseInt(
+      document.getElementById('maxFollowersFilter').value,
+      10,
+    ),
+    minRepos: parseInt(document.getElementById('minReposFilter').value, 10),
+    maxRepos: parseInt(document.getElementById('maxReposFilter').value, 10),
+    minForks: parseInt(document.getElementById('minForksFilter').value, 10),
+    maxForks: parseInt(document.getElementById('maxForksFilter').value, 10),
     sponsorsFilter: document.getElementById('sponsorsFilter').value,
     sponsoringFilter: document.getElementById('sponsoringFilter').value,
     avatarAgeFilter: document.getElementById('avatarAgeFilter').value,
-    minStars: parseInt(document.getElementById('minStarsFilter').value),
+    minStars: parseInt(document.getElementById('minStarsFilter').value, 10),
     languageFilter: document
       .getElementById('languageFilter')
       .value.toLowerCase()
@@ -643,7 +633,7 @@ function matchesPublicSponsors(user, sponsorsFilter) {
   if (sponsorsFilter === 'any') return true;
   if (sponsorsFilter === 'has-sponsors') return user.sponsors > 0;
   if (sponsorsFilter.startsWith('min-')) {
-    const minPublicSponsors = parseInt(sponsorsFilter.split('-')[1]);
+    const minPublicSponsors = parseInt(sponsorsFilter.split('-')[1], 10);
     return user.sponsors >= minPublicSponsors;
   }
   return true;
@@ -659,7 +649,7 @@ function matchesSponsoring(user, sponsoringFilter) {
   if (sponsoringFilter === 'any') return true;
   if (sponsoringFilter === 'is-sponsoring') return user.sponsoring > 0;
   if (sponsoringFilter.startsWith('min-')) {
-    const minSponsoring = parseInt(sponsoringFilter.split('-')[1]);
+    const minSponsoring = parseInt(sponsoringFilter.split('-')[1], 10);
     return user.sponsoring >= minSponsoring;
   }
   return true;
@@ -1008,7 +998,6 @@ function updateCounts(sortedUsers) {
  */
 function updateResultsMessage(sortedUsers) {
   const visibleCount = sortedUsers.length;
-  const totalCount = allUsers.length;
 
   const resultsFound = document.getElementById('resultsFound');
   const noResults = document.getElementById('noResults');
@@ -1074,7 +1063,8 @@ function getControlDisplayValue(element) {
   if (!element) return '';
   if (element.tagName === 'SELECT') {
     return (
-      element.options[element.selectedIndex]?.textContent.trim() || element.value
+      element.options[element.selectedIndex]?.textContent.trim() ||
+      element.value
     );
   }
   return element.value.trim();
@@ -1163,9 +1153,9 @@ function showLoadingState() {
   const resultsInfo = document.getElementById('resultsInfo');
   const resultsInfoDesktop = document.getElementById('resultsInfoDesktop');
 
-  [loadingState, loadingStateDesktop].forEach(
-    (el) => el && (el.style.display = 'flex'),
-  );
+  for (const el of [loadingState, loadingStateDesktop]) {
+    if (el) el.style.display = 'flex';
+  }
   if (resultsInfo) resultsInfo.style.display = 'none';
   if (resultsInfoDesktop) resultsInfoDesktop.style.display = 'none';
 }

@@ -6,7 +6,7 @@ import os
 import time
 from calendar import timegm
 from datetime import datetime, timezone
-from typing import Any, Dict, List, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 from urllib.parse import urlparse
 
 import requests
@@ -225,10 +225,10 @@ def fetch_sponsorship_info(login: str) -> Dict[str, Any]:
 
     query = """
     query($login: String!) {
-      user(login: $login) {
-        sponsors(first: 0) { totalCount }
-        sponsoring(first: 0) { totalCount }
-      }
+        user(login: $login) {
+            sponsors(first: 0) { totalCount }
+            sponsoring(first: 0) { totalCount }
+        }
     }
     """
 
@@ -425,19 +425,25 @@ def fetch_user_repo_summary_graphql(
 
     query = """
     query($login: String!, $first: Int!, $after: String) {
-      user(login: $login) {
-        repositories(first: $first, after: $after, privacy: PUBLIC, ownerAffiliations: OWNER, orderBy: {field: UPDATED_AT, direction: DESC}) {
-          pageInfo { hasNextPage endCursor }
-          nodes {
-            stargazerCount
-            pushedAt
-            isFork
-            languages(first: 10, orderBy: {field: SIZE, direction: DESC}) {
-              edges { size node { name } }
+        user(login: $login) {
+            repositories(
+                first: $first
+                after: $after
+                privacy: PUBLIC
+                ownerAffiliations: OWNER
+                orderBy: {field: UPDATED_AT, direction: DESC}
+            ) {
+                pageInfo { hasNextPage endCursor }
+                nodes {
+                    stargazerCount
+                    pushedAt
+                    isFork
+                    languages(first: 10, orderBy: {field: SIZE, direction: DESC}) {
+                        edges { size node { name } }
+                    }
+                }
             }
-          }
         }
-      }
     }
     """
 
@@ -698,7 +704,9 @@ def calculate_engagement_score(user: Dict[str, Any]) -> float:
     return score
 
 
-def select_featured_user(users: List[Dict[str, Any]]) -> Dict[str, Any]:
+def select_featured_user(
+    users: List[Dict[str, Any]],
+) -> Optional[Dict[str, Any]]:
     """Select featured user based on engagement score."""
     if not users:
         return None

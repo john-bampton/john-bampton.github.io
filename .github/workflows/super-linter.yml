@@ -29,3 +29,5 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PYTHON_PYLINT_CONFIG_FILE: .pylintrc
           VALIDATE_ALL_CODEBASE: true
+          # Skip third-party files and generated data.
+          FILTER_REGEX_EXCLUDE: '(^|/)docs/(bootstrap/.*|[^/]*\.json)$'
