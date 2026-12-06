@@ -41,11 +41,23 @@ RECENT_ACTIVITY_DAYS = 90
 
 def safe_path(path: str, base_dir: str = SITE_DIR) -> str:
     """Ensure the path is within the allowed base directory."""
-    abs_path = os.path.abspath(path)
-    abs_base = os.path.abspath(base_dir)
-    if not abs_path.startswith(abs_base):
-        raise ValueError(f"Unsafe file path detected: {path}")
-    return abs_path
+    real_path = os.path.realpath(path)
+    real_base = os.path.realpath(base_dir)
+    try:
+        if os.path.commonpath((real_path, real_base)) != real_base:
+            raise ValueError
+    except ValueError:
+        raise ValueError(f"Unsafe file path detected: {path}") from None
+    return real_path
+
+
+def validate_http_url(url: str) -> None:
+    """Reject URLs that are not HTTP(S) URLs with a valid host."""
+    parsed = urlparse(url)
+    if parsed.scheme not in ("http", "https"):
+        raise ValueError(f"Unsafe URL scheme: {parsed.scheme}")
+    if not parsed.hostname:
+        raise ValueError("URL must contain a valid host")
 
 
 def download_file_http(url: str, dest_path: str, timeout: int = 10) -> None:
@@ -56,13 +68,7 @@ def download_file_http(url: str, dest_path: str, timeout: int = 10) -> None:
     - Explicit scheme and host validation
     """
 
-    parsed = urlparse(url)
-
-    if parsed.scheme not in ("http", "https"):
-        raise ValueError(f"Unsafe URL scheme: {parsed.scheme}")
-
-    if not parsed.netloc:
-        raise ValueError("URL must contain a valid host")
+    validate_http_url(url)
 
     response = requests.get(
         url,
@@ -72,6 +78,8 @@ def download_file_http(url: str, dest_path: str, timeout: int = 10) -> None:
         headers={"User-Agent": "avatar-downloader/1.0"},
     )
 
+    if not 200 <= response.status_code < 300:
+        raise ValueError(f"Unsafe HTTP status: {response.status_code}")
     response.raise_for_status()
 
     safe_dest_path = safe_path(dest_path)
@@ -81,6 +89,11 @@ def download_file_http(url: str, dest_path: str, timeout: int = 10) -> None:
         for chunk in response.iter_content(chunk_size=8192):
             if chunk:
                 f.write(chunk)
+
+
+def safe_urlretrieve(url: str, dest_path: str, timeout: int = 10) -> None:
+    """Download only an HTTP(S) URL to a path inside the site directory."""
+    download_file_http(url, dest_path, timeout)
 
 
 def load_previous_users(path: str = "./docs/users.json") -> Dict[str, Dict[str, Any]]:
@@ -143,8 +156,12 @@ def ensure_dir(path: str) -> None:
 
 def get_remote_timestamp(url: str) -> float:
     """Get Last-Modified timestamp from remote file header."""
+    validate_http_url(url)
     try:
-        resp = requests.head(url, allow_redirects=True, timeout=5)
+        resp = requests.head(url, allow_redirects=False, timeout=5)
+        if not 200 <= resp.status_code < 300:
+            raise ValueError(f"Unsafe HTTP status: {resp.status_code}")
+        resp.raise_for_status()
         last_modified = resp.headers.get("Last-Modified")
         if last_modified:
             return timegm(time.strptime(last_modified, "%a, %d %b %Y %H:%M:%S GMT"))
@@ -169,7 +186,7 @@ def download_single_avatar(user: Dict[str, Any], faces_dir: str) -> None:
 
     if should_download(file_path, user["avatar_url"]):
         try:
-            download_file_http(user["avatar_url"], file_path)
+            safe_urlretrieve(user["avatar_url"], file_path)
             logger.info("Downloaded/Updated avatar: %s", user["login"])
         except Exception as e:
             logger.error("Failed to download avatar for %s: %s", user["login"], e)
