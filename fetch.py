@@ -43,7 +43,10 @@ def safe_path(path: str, base_dir: str = SITE_DIR) -> str:
     """Ensure the path is within the allowed base directory."""
     abs_path = os.path.abspath(path)
     abs_base = os.path.abspath(base_dir)
-    if not abs_path.startswith(abs_base):
+    try:
+        if os.path.commonpath((abs_path, abs_base)) != abs_base:
+            raise ValueError(f"Unsafe file path detected: {path}")
+    except ValueError:
         raise ValueError(f"Unsafe file path detected: {path}")
     return abs_path
 
@@ -81,6 +84,11 @@ def download_file_http(url: str, dest_path: str, timeout: int = 10) -> None:
         for chunk in response.iter_content(chunk_size=8192):
             if chunk:
                 f.write(chunk)
+
+
+def safe_urlretrieve(url: str, dest_path: str, timeout: int = 10) -> None:
+    """Download only an HTTP(S) URL to a path inside the site directory."""
+    download_file_http(url, dest_path, timeout)
 
 
 def load_previous_users(path: str = "./docs/users.json") -> Dict[str, Dict[str, Any]]:
@@ -169,7 +177,7 @@ def download_single_avatar(user: Dict[str, Any], faces_dir: str) -> None:
 
     if should_download(file_path, user["avatar_url"]):
         try:
-            download_file_http(user["avatar_url"], file_path)
+            safe_urlretrieve(user["avatar_url"], file_path)
             logger.info("Downloaded/Updated avatar: %s", user["login"])
         except Exception as e:
             logger.error("Failed to download avatar for %s: %s", user["login"], e)
