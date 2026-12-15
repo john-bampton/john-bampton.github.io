@@ -54,11 +54,14 @@ def generate_sitemap_xml(urls: list, output_path: str) -> None:
 
 def safe_path(path: str, base_dir: str = SITE_DIR) -> str:
     """Ensure the path is within the allowed base directory."""
-    abs_path = os.path.abspath(path)
-    abs_base = os.path.abspath(base_dir)
-    if not abs_path.startswith(abs_base):
-        raise ValueError(f"Unsafe file path detected: {path}")
-    return abs_path
+    real_path = os.path.realpath(path)
+    real_base = os.path.realpath(base_dir)
+    try:
+        if os.path.commonpath((real_path, real_base)) != real_base:
+            raise ValueError
+    except ValueError:
+        raise ValueError(f"Unsafe file path detected: {path}") from None
+    return real_path
 
 
 def ensure_dir(path: str) -> None:
